@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Kotlin Wordle Helper",
+  "version": "1.0",
+  "description": "Helps you solve Wordle puzzles using Kotlin/JS",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "icon.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "wordle-helper@yourdomain.com"
+    }
+  }
+}
