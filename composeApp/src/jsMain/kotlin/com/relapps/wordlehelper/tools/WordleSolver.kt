@@ -1,7 +1,6 @@
 package com.relapps.wordlehelper.tools
 
 import com.relapps.wordlehelper.domain.TrieNode
-import kotlin.js.get
 
 fun wordleSolver(s: String, root: TrieNode, blackList: String): List<String> {
     val result = mutableSetOf<String>()
