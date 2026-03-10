@@ -1,8 +1,42 @@
 <!DOCTYPE html>
-<html>
-<head><title>Wordle Helper</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wordle Helper</title>
+    <style>
+        body { width: 300px; padding: 15px; font-family: sans-serif; }
+        .field { margin-bottom: 10px; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 5px; }
+        #results { margin-top: 15px; font-weight: bold; word-wrap: break-word; }
+    </style>
+</head>
 <body>
-<div id="root"></div>
-<script src="wordle-helper.js"></script>
+<h3>Wordle Helper</h3>
+
+<div id="loading-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; display: flex; align-items: center; justify-content: center; z-index: 100;">
+    <p>Loading Dictionary...</p>
+</div>
+
+<div class="field">
+    <label>Allowed Letters (Green/Yellow):</label>
+    <input type="text" id="allowed-input" placeholder="e.g. abc">
+</div>
+
+<div class="field">
+    <label>Blacklisted Letters (Grey):</label>
+    <input type="text" id="blacklisted-input" placeholder="e.g. xyz">
+</div>
+
+<div class="field">
+    <label>
+        <input type="checkbox" id="dictionary-toggle"> Use Extended Dictionary
+    </label>
+</div>
+
+<button id="solve-btn" style="width: 100%; padding: 10px;">Find Words</button>
+
+<div id="results"></div>
+
+<script src="./wordle-helper.js"></script>
 </body>
 </html>

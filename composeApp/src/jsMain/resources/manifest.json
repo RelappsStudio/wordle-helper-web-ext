@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Kotlin Wordle Helper",
+  "name": "Wordle Helper",
   "version": "1.0",
   "description": "Helps you solve Wordle puzzles using Kotlin/JS",
   "permissions": ["activeTab"],
@@ -12,5 +12,11 @@
     "gecko": {
       "id": "wordle-helper@yourdomain.com"
     }
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["english_dictionary.txt"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

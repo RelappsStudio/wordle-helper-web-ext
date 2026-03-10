@@ -3,12 +3,13 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.composeCompiler)
+    kotlin("plugin.serialization") version "2.0.0"
+
 }
 
 kotlin {
     js {
+        nodejs()
         browser {
             binaries.executable()
             webpackTask {
@@ -19,11 +20,11 @@ kotlin {
 
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
-        binaries.executable()
-    }
+//    @OptIn(ExperimentalWasmDsl::class)
+//    wasmJs {
+//        browser()
+//        binaries.executable()
+//    }
 
     sourceSets {
         commonMain.dependencies {
@@ -40,6 +41,9 @@ kotlin {
             dependencies {
                 // Ensure you have the necessary web dependencies
                 implementation(devNpm("webpack-dev-server", "5.0.0"))
+                implementation(kotlin("stdlib-js"))
+                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.1")
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
             }
         }
         commonTest.dependencies {
@@ -59,13 +63,11 @@ tasks.named("jsDevelopmentExecutableCompileSync") {
     finalizedBy(copyExtensionResources)
 }
 
-// Ensure resources (manifest, icons, html) are copied to the distribution folder
-tasks.named<Copy>("jsProcessResources") {
-    val distributionDir = layout.buildDirectory.dir("dist/js/developmentExecutable")
-    into(distributionDir)
-}
 
-// This forces the copy task to run when you build the distribution
-tasks.named("jsBrowserDevelopmentExecutableDistribution") {
-    dependsOn("jsProcessResources")
-}
+/*
+to build extension run
+./gradlew clean :composeApp:jsBrowserDevelopmentExecutableDistribution
+
+to run extension run
+web-ext run --source-dir composeApp/build/dist/js/developmentExecutable
+ */
